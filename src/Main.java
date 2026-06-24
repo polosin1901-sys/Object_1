@@ -2,14 +2,21 @@
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
     public static void main(String[] args) {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        System.out.printf("Hello and welcome!");
+        Product phone = new Product(4647, "Poco F3", 67_000, "мобильный телефон");
+        System.out.println(phone);
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            System.out.println("i = " + i);
-        }
+        Product copyphone = new Product(4647, "Poco F3", 67_000, "мобильный телефон");
+        Product copyphone2 = new Product(4647, "Poco F4", 64_000, "мобильный телефон");
+        System.out.println("Результат первого сравнения объектов Product - " + phone.equals(copyphone));
+        System.out.println("Результат второго сравнения объектов Product - " + phone.equals(copyphone2));
+
+        int[] backet = {44, 55, 66, 22,14,243};
+        Order client = new Order("Виталий", backet);
+        System.out.println(client);
+
+        Order client1 = new Order("Виталий", backet);
+        Order client2 = new Order("Александр", backet);
+        System.out.println("Результат первого сравнения объектов Order - " + client.equals(client1));
+        System.out.println("Результат второго сравнения объектов Order - " + client.equals(client2));
     }
 }
